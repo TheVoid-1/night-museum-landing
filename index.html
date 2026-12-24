@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tallow, a night museum of sculpture</title>
+<meta name="description" content="Four marble sculptures in a dark hall, and you carry the only light. Real museum scans, shown in 3D. A portfolio concept.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Tallow, a night museum of sculpture">
+<meta property="og:description" content="The hall is dark. You carry the light.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./og.jpg">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" as="fetch" href="./models/zenobia-lo.bin" crossorigin>
+</head>
+<body>
+<a class="skip" href="#zenobia">Skip to the first work</a>
+<picture class="still" aria-hidden="true">
+  <source media="(max-aspect-ratio: 85/100)" srcset="./stills/top-tall.webp">
+  <img src="./stills/top.webp" alt="" width="2560" height="1440" fetchpriority="high">
+</picture>
+<canvas id="hall" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Tallow, back to the entrance">Tallow</a>
+  <button class="lamp" type="button" aria-describedby="lamp-help">Move the light</button>
+  <span id="lamp-help" hidden>Press the arrow keys to move the light. Press Escape to go back to scrolling.</span>
+  <nav aria-label="Main">
+    <a href="#hall-works" class="wide">Works</a>
+    <a href="#visit">Plan a night</a>
+    <a href="#colophon" class="wide">About</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="stop left first">
+    <div class="col">
+      <h1 class="lit">The hall is dark. <br>You carry the light.</h1>
+      <p class="lead">Tallow is a night museum with four marble sculptures and no&nbsp;lamps.</p>
+      <p class="hint"><span class="mouse">Move to shift the light. Scroll to walk.</span><span class="touch">Slide a finger to shift the light. Scroll to walk.</span></p>
+    </div>
+  </section>
+
+  <section id="zenobia" class="stop right">
+    <article class="col">
+      <h2 class="lit">Zenobia in Chains</h2>
+      <p class="by">Harriet Hosmer, about 1859</p>
+      <p>The queen of Palmyra, captured by Rome and led through its streets. Hosmer leaves her the crown, and makes the chain as fine as jewelry.</p>
+      <p class="held">Marble, 112.4 cm high<br><a href="https://www.slam.org/collection/objects/50748/">Saint Louis Art Museum, 19:2008</a></p>
+    </article>
+  </section>
+
+  <section id="cave" class="stop left">
+    <article class="col">
+      <h3 class="lit">She has been in the dark before.</h3>
+      <p>In the early 1950s this marble stood in Cherokee Cave, a show cave in St. Louis, near old coins, costumed dolls and the bones of extinct animals.</p>
+      <p>The cave closed in 1961 and she was sold at auction. She came back to the museum in 2008.</p>
+    </article>
+  </section>
+
+  <section id="waterston" class="stop right">
+    <article class="col">
+      <h2 class="lit">Helen Ruthven Waterston</h2>
+      <p class="by">Edmonia Lewis, 1866</p>
+      <p>Helen died at seventeen. Her parents had helped Lewis raise the money for the first marbles she carved in Rome, and Lewis carved their daughter.</p>
+      <p class="held">Marble, 30.2 cm high<br><a href="https://americanart.si.edu/collections/search/artwork/?id=14632">Smithsonian American Art Museum, 1983.95.181</a></p>
+    </article>
+  </section>
+
+  <section id="braid" class="stop left">
+    <article class="col">
+      <h3 class="lit">Walk round behind her.</h3>
+      <p>The bust is no taller than a wine bottle. Lewis still carved every turn of the braid, on the side few people would see.</p>
+    </article>
+  </section>
+
+  <section id="arrow" class="stop right">
+    <article class="col">
+      <h2 class="lit">Old Arrow Maker</h2>
+      <p class="by">Edmonia Lewis, modeled 1866</p>
+      <p>A father and daughter from Longfellow’s <i>The Song of Hiawatha</i>, a romance about Native life. Lewis, an Afro-Indigenous artist raised by her Mississauga aunts, knew how well her patrons loved the poem.</p>
+      <p class="held">Marble, 54.5 cm high<br><a href="https://americanart.si.edu/collections/search/artwork/?id=14629">Smithsonian American Art Museum, 1983.95.179</a></p>
+    </article>
+  </section>
+
+  <section id="tecumseh" class="stop left low">
+    <article class="col">
+      <h2 class="lit">The Dying Tecumseh</h2>
+      <p class="by">Ferdinand Pettrich, carved 1856</p>
+      <p>An invented portrait. The Shawnee leader was killed in battle by US troops in the War of 1812. The museum that keeps this marble calls it a myth, dressed in robes ill suited to fighting.</p>
+      <p class="held">Marble and painted copper alloy, 197.2 cm wide<br><a href="https://americanart.si.edu/collections/search/artwork/?id=19670">Smithsonian American Art Museum, 1916.8.1</a></p>
+    </article>
+  </section>
+
+  <section id="capitol" class="stop right">
+    <article class="col">
+      <h3 class="lit">Fourteen years in the Capitol.</h3>
+      <p>From 1864 to 1878 the sculpture stood in the US Capitol, while Congress passed laws that cut into the sovereignty of Native nations.</p>
+    </article>
+  </section>
+
+  <section id="hall-works" class="stop base">
+    <div class="works">
+      <h2 class="vh">All four works</h2>
+      <ul>
+        <li><a href="#zenobia"><b class="lit">Zenobia</b><span>Hosmer, about 1859</span></a></li>
+        <li><a href="#waterston"><b class="lit">Helen</b><span>Lewis, 1866</span></a></li>
+        <li><a href="#arrow"><b class="lit">Arrow Maker</b><span>Lewis, modeled 1866</span></a></li>
+        <li><a href="#tecumseh"><b class="lit">Tecumseh</b><span>Pettrich, carved 1856</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="visit" class="stop left tallbox">
+    <div class="col plan">
+      <h2 class="lit">Plan a night</h2>
+      <p>The hall opens on Thursdays, Fridays and Saturdays after dark. Six visitors at a time, one light each.</p>
+      <form id="plan" novalidate>
+        <div class="cal" role="group" aria-labelledby="cal-title">
+          <div class="cal-head">
+            <button type="button" class="step" id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+            <p id="cal-title" aria-live="polite"></p>
+            <button type="button" class="step" id="next" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+          </div>
+          <div class="cal-grid" id="grid"></div>
+        </div>
+        <fieldset class="pick"><legend>Enter at</legend><div id="times" class="opts"></div></fieldset>
+        <div class="pick"><p id="lights-l">Lights</p>
+          <div class="count" role="group" aria-labelledby="lights-l">
+            <button type="button" class="step" id="less" aria-label="One light fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+            <output id="n" aria-live="polite">2</output>
+            <button type="button" class="step" id="more" aria-label="One light more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+          </div></div>
+        <p class="sum" id="sum" aria-live="polite"></p>
+        <button class="go" type="submit">Hold this night</button>
+        <p class="fine" id="note">This form is a working sketch. It sends nothing and books nothing.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="colophon" class="stop left end">
+    <div class="col">
+      <h2 class="lit">Tallow does not exist.</h2>
+      <p>It is a portfolio concept, with no building and no tickets. The sculptures are real, and so are their names, makers and dates. The links beside each work lead to the museums that hold them, which have no part in this page.</p>
+      <p>The marbles are 3D scans of the originals. Zenobia was scanned by Oliver Laric’s <a href="https://threedscans.com/saint-louis-art-museum/zenobia-in-chains/">Three D Scans</a>. The other three are open access scans (CC0) from the <a href="https://3d.si.edu/">Smithsonian Institution</a>, and keep the photographed colour of their stone. The plinths, the floor and the light are ours.</p>
+      <p class="fine">Stone textures from <a href="https://ambientcg.com/view?id=Marble021">ambientCG</a> and <a href="https://polyhaven.com/a/granite_tile">Poly Haven</a>, both CC0. Set in Ysabeau by Christian Thalmann.</p>
+      <p><a class="again" href="#top">Back to the entrance</a></p>
+    </div>
+  </section>
+</main>
+<pre id="fps" hidden></pre>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
