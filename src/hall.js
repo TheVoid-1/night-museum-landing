@@ -86,7 +86,7 @@ export async function createHall(canvas, { reduced = false } = {}) {
       if (!it.mesh) build(it, it.lod[lod])
       pick(it); dirty = shadowDirty = true
       return it.lod[lod]
-    })()
+    })().catch(() => { it.failed = true; delete it.busy[lod]; kick() })
   }
   function build(it, { geo, h }) {
     const min = { value: new T.Vector3(...h.min) }, sc = { value: h.scale }
@@ -124,8 +124,10 @@ export async function createHall(canvas, { reduced = false } = {}) {
     for (const n of ['x', 'y', 'z', 'el', 'd', 'reach', 'glow']) A[n] = mix(a[n], b[n], k)
     A.az = a.az + daz * k; A.sx = mix(a.shift[0], b.shift[0], k); A.sy = mix(a.shift[1], b.shift[1], k)
     A.lx = mix(a.light[0], b.light[0], k); A.ly = mix(a.light[1], b.light[1], k)
-    const mid = Math.sin(Math.PI * k); if (!same && a.w && b.w) { A.d += mid * .9; A.reach += mid * .25 }
-    A.dim = reduced ? smooth(0, .22, Math.abs((p - i) - .5)) : same ? 1 : 1 - .55 * mid
+    const mid = Math.sin(Math.PI * k); 
+    // between two works: step back and look along the row, so one of them is always in sight
+    if (!same && a.w && b.w && !reduced) { A.x = mix(a.x, b.x, smooth(.1, .9, k)); A.d += mid * (tall ? 3.4 : 2.7); A.reach += mid * 1.5; A.az += mid * ((tall ? -66 : -38) - A.az); A.sx *= 1 - mid; }
+    A.dim = reduced ? smooth(0, .22, Math.abs((p - i) - .5)) : same ? 1 : 1 - .2 * mid
     A.i = Math.round(p); A.a = i; A.p = p; return A
   }
 
@@ -144,10 +146,11 @@ export async function createHall(canvas, { reduced = false } = {}) {
       W = canvas.clientWidth; H = canvas.clientHeight; tall = W / H < .85; scale = Math.min(window.devicePixelRatio || 1, 3)
       r.setPixelRatio(scale); r.setSize(W, H, false); cam.aspect = W / H; dirty = shadowDirty = true; kick()
     },
-    onframe: null, project(id) { const i = by[id]; hit.set(i.w.x, 0, 0).project(cam); return (hit.x + 1) / 2 * W }, get tier() { return tier }, get scale() { return scale }, renderer: r, hand,
+    onframe: null, project(id) { const i = by[id]; hit.set(i.w.x, 0, 0).project(cam); return (hit.x + 1) / 2 * W }, get at() { return prog }, has(i) { const w = STOPS[i].w; return !w || !!by[w].mesh || !!by[w].failed }, get tier() { return tier }, get scale() { return scale }, renderer: r, hand,
     start() { enabled = true; kick() },
     // for stills and tests: settle everything at once
     settle(p, x, y) { drift = false; want = prog = p; const s = sample(p); hand.x = hand.tx = x ?? s.lx; hand.y = hand.ty = y ?? s.ly; hand.own = hand.ownT = 1; power = powerT = 1; intro = 9; dirty = shadowDirty = true; draw(); return { size: [canvas.width, canvas.height], tris: r.info.render.triangles } },
+    land() { drift = false; prog = want; power = 1; place(); hand.x = hand.tx; hand.y = hand.ty; dirty = shadowDirty = true; draw() },
     full: (lod) => Promise.all(list.map(i => { i.want = lod; return fetchLod(i, lod).then(() => pick(i)) })),
     cost(n = 6, move = true) { const px = new Uint8Array(4); const t = performance.now(); for (let i = 0; i < n; i++) { shadowDirty = move; dirty = true; draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px) } return (performance.now() - t) / n },
     setTier(t) { tier = t; makeMap(); for (const i of list) if (i.want && i.want !== 'lo') { i.want = tiers[t].lod; pick(i) } dirty = shadowDirty = true; kick() },
@@ -201,7 +204,7 @@ export async function createHall(canvas, { reduced = false } = {}) {
   // progressive loading, nearest first
   function feed() {
     const c = STOPS[Math.round(want)]?.w, n = STOPS[Math.min(STOPS.length - 1, Math.round(want) + 1)]?.w, best = tiers[tier].lod
-    for (const it of list) { const k = it.id === c || it.id === n ? best : (it.want || 'lo'); if (it.want !== k) { it.want = k; pick(it) } if (it.id === c) fetchLod(it, k) }
+    for (const it of list) { const k = it.id === c || it.id === n ? best : (it.want || 'lo'); if (it.want !== k) { it.want = k; pick(it) } if (it.id === c) it.mesh ? fetchLod(it, k) : fetchLod(it, 'lo').then(() => fetchLod(it, k)) }
     const later = window.requestIdleCallback || (f => setTimeout(f, 300))
     if (n && n !== c) later(() => by[c]?.lod[best] && fetchLod(by[n], best))
   }
@@ -230,7 +233,7 @@ export async function createHall(canvas, { reduced = false } = {}) {
     for (const m of [by.zenobia.mesh]) m.visible = true
     if (r.compileAsync) { place(); await r.compileAsync(scene, cam) }
     tex('./tex/floor.webp').then(t => { uFloor.value = t; dirty = true; kick() })
-    fetchLod(by.zenobia, tiers[tier].lod).then(() => Promise.all(list.map(i => fetchLod(i, 'lo'))))
+    fetchLod(by.waterston, 'lo').then(() => { fetchLod(by.arrow, 'lo'); fetchLod(by.tecumseh, 'lo'); fetchLod(by.zenobia, tiers[tier].lod) })
   })()
   api.ready = ready; api.feed = feed; api.STOPS = STOPS
   api.resize(); prog = 0; const s0 = sample(0); hand.x = hand.tx = s0.lx + (reduced ? 0 : (tall ? -.5 : .5)); hand.y = hand.ty = s0.ly - (reduced ? 0 : .5)
